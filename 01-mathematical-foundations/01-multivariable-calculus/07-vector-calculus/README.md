@@ -70,8 +70,8 @@ On the left, the vector field $\mathbf{F}(x, y) = [3x^2, 2y]$ with its backgroun
 
 ## Scripts in this folder
 
-- [`vector_calculus.py`](vector_calculus.py) — `compute_divergence_2d` and `compute_laplacian_2d` via centered finite differences, checked against the two hand-computed exact results above.
-- [`plot_vector_calculus.py`](plot_vector_calculus.py) — the visualization above.
+- [`vector_calculus.py`](vector_calculus.py) - `compute_divergence_2d` and `compute_laplacian_2d` via centered finite differences, checked against the two hand-computed exact results above.
+- [`plot_vector_calculus.py`](plot_vector_calculus.py) - the visualization above.
 
 ## Pseudo-code: Vector_Divergence_2D
 

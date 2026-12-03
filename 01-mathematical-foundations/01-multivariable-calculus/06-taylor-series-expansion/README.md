@@ -38,15 +38,15 @@ Plugging these into the formula up to order 3 (with $3! = 6$):
 
 $$e^x \approx 1 + x + \frac{x^2}{2} + \frac{x^3}{6}$$
 
-**A quick numerical check**: estimating $e^{0.1}$ ($x = 0.1$) with this order-3 polynomial gives $1 + 0.1 + 0.005 + 0.000167 \approx 1.105167$, extremely close to the true value $\approx 1.1051709$ — an absolute error of about $4 \times 10^{-6}$.
+**A quick numerical check**: estimating $e^{0.1}$ ($x = 0.1$) with this order-3 polynomial gives $1 + 0.1 + 0.005 + 0.000167 \approx 1.105167$, extremely close to the true value $\approx 1.1051709$ - an absolute error of about $4 \times 10^{-6}$.
 
 > 💡 **What happens if I increase the order?** Going from order 3 to order 5, the error drops from $\approx 4 \times 10^{-6}$ to something on the order of $10^{-8}$ or smaller. Every extra term is a finer correction (order 1 fixes the slope, order 2 the curvature, order 3 how the curvature itself changes, ...), and since each term is divided by a fast-growing $n!$ ($5! = 120$), higher-order terms shrink quickly while still closing the gap to the true value.
 
-> 💡 **What if I evaluate further from $a$?** Estimating $e^{2.0}$ instead of $e^{0.1}$, at the *same* order 3, gives a **much bigger** error. A Taylor series is a *local* approximation — every term carries a factor $(x-a)^n$, and while $(0.1)^n$ shrinks fast as $n$ grows, $(2.0)^n$ *grows* fast instead ($2^2=4$, $2^3=8$, $2^4=16$...). To keep good accuracy further from $a$, I have no choice but to raise the order $N$.
+> 💡 **What if I evaluate further from $a$?** Estimating $e^{2.0}$ instead of $e^{0.1}$, at the *same* order 3, gives a **much bigger** error. A Taylor series is a *local* approximation - every term carries a factor $(x-a)^n$, and while $(0.1)^n$ shrinks fast as $n$ grows, $(2.0)^n$ *grows* fast instead ($2^2=4$, $2^3=8$, $2^4=16$...). To keep good accuracy further from $a$, I have no choice but to raise the order $N$.
 
 ## Visualization 📊
 
-On the left, I expand $e^x$ around $a=0$ at increasing orders — each one hugs the true curve a little more, but they all drift away the further $x$ gets from $0$. On the right, I fix the order at 3 and plot the approximation error as a function of $x$: it's tiny right around $a$ and blows up as $x$ moves away, exactly matching $x=0.1$ vs. $x=2.0$ from the worked example.
+On the left, I expand $e^x$ around $a=0$ at increasing orders - each one hugs the true curve a little more, but they all drift away the further $x$ gets from $0$. On the right, I fix the order at 3 and plot the approximation error as a function of $x$: it's tiny right around $a$ and blows up as $x$ moves away, exactly matching $x=0.1$ vs. $x=2.0$ from the worked example.
 
 ![Taylor polynomials of increasing order next to the growth of approximation error with distance from a](taylor_series_plot.png)
 
@@ -54,8 +54,8 @@ On the left, I expand $e^x$ around $a=0$ at increasing orders — each one hugs 
 
 ## Scripts in this folder
 
-- [`taylor_series.py`](taylor_series.py) — `taylor_expansion_1d`, computed **numerically**: the $n$-th derivative is estimated via finite differences (`numerical_derivative`) rather than known analytically, so the same code works on *any* Python function, not just ones whose derivatives I've worked out by hand.
-- [`plot_taylor_series.py`](plot_taylor_series.py) — the visualization above.
+- [`taylor_series.py`](taylor_series.py) - `taylor_expansion_1d`, computed **numerically**: the $n$-th derivative is estimated via finite differences (`numerical_derivative`) rather than known analytically, so the same code works on *any* Python function, not just ones whose derivatives I've worked out by hand.
+- [`plot_taylor_series.py`](plot_taylor_series.py) - the visualization above.
 
 ## Pseudo-code: Taylor_Series_Expansion_1D
 
@@ -90,6 +90,6 @@ BEGIN
 END
 ```
 
-**A note on computing the derivatives $f^{(n)}(a)$**: analytically (symbolically), I'd need the closed-form formula for successive derivatives (easy for $e^x$, where every derivative equals $e^a$ — less easy in general). Numerically, I can estimate the $n$-th derivative via finite differences (what `taylor_series.py` does) or reach for automatic differentiation (e.g. Autograd or PyTorch). The numerical route is what makes the script flexible enough to approximate the Taylor series of *any* Python function, even ones I don't know the analytical derivative of.
+**A note on computing the derivatives $f^{(n)}(a)$**: analytically (symbolically), I'd need the closed-form formula for successive derivatives (easy for $e^x$, where every derivative equals $e^a$ - less easy in general). Numerically, I can estimate the $n$-th derivative via finite differences (what `taylor_series.py` does) or reach for automatic differentiation (e.g. Autograd or PyTorch). The numerical route is what makes the script flexible enough to approximate the Taylor series of *any* Python function, even ones I don't know the analytical derivative of.
 
 ⬅️ Back to [Multivariable Calculus overview](../README.md) · Previous: [Lagrangian Multipliers](../05-lagrangian-multipliers/README.md) · Next: [Vector Calculus](../07-vector-calculus/README.md)

@@ -41,25 +41,25 @@ I took a simple problem:
 - Function to maximize: $f(x, y) = x + y$
 - Constraint: $x^2 + y^2 = 1$ (I have to stay on the unit circle)
 
-**Step 1 — the two gradients.**
+**Step 1 - the two gradients.**
 
 $$\nabla f = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \qquad \nabla g = \begin{pmatrix} 2x \\ 2y \end{pmatrix}$$
 
-**Step 2 — apply the Lagrange condition.** The alignment equation $\nabla f = \lambda \cdot \nabla g$ gives me a system of two equations, plus my original constraint:
+**Step 2 - apply the Lagrange condition.** The alignment equation $\nabla f = \lambda \cdot \nabla g$ gives me a system of two equations, plus my original constraint:
 
 $$1 = \lambda (2x) \qquad 1 = \lambda (2y) \qquad x^2 + y^2 = 1$$
 
-**Step 3 — solve for x and y.** The first two equations tell me $\lambda (2x) = \lambda (2y)$, so $x = y$. Substituting into the constraint:
+**Step 3 - solve for x and y.** The first two equations tell me $\lambda (2x) = \lambda (2y)$, so $x = y$. Substituting into the constraint:
 
 $$x^2 + x^2 = 1 \implies x = y = \frac{1}{\sqrt{2}} \quad (\text{taking the positive root, for the maximum})$$
 
 And $\lambda = \dfrac{1}{2x} = \dfrac{1}{\sqrt{2}}$.
 
-**Step 4 — the optimal value.**
+**Step 4 - the optimal value.**
 
 $$f_{\max} = x + y = \frac{2}{\sqrt{2}} = \sqrt{2} \approx 1.4142$$
 
-> 💡 The negative root $x = y = -1/\sqrt{2}$ solves the same system too — it's the **minimum** of $f$ on the circle ($f_{\min} = -\sqrt{2}$), not the maximum. The Lagrange condition alone finds *critical* points on the constraint; I still have to check which one is the max and which is the min.
+> 💡 The negative root $x = y = -1/\sqrt{2}$ solves the same system too - it's the **minimum** of $f$ on the circle ($f_{\min} = -\sqrt{2}$), not the maximum. The Lagrange condition alone finds *critical* points on the constraint; I still have to check which one is the max and which is the min.
 
 ## Numerically, with SciPy
 
@@ -67,7 +67,7 @@ Solving this system by hand works for simple cases, but in practice I let `scipy
 
 ## Visualization 📊
 
-I plotted the constraint circle together with several level lines of $f(x, y) = x + y$: at the optimum, the circle is exactly tangent to a level line, and $\nabla f$ (green) sits right on top of $\nabla g$ (orange) — same direction, different length, exactly what $\nabla f = \lambda \cdot \nabla g$ says.
+I plotted the constraint circle together with several level lines of $f(x, y) = x + y$: at the optimum, the circle is exactly tangent to a level line, and $\nabla f$ (green) sits right on top of $\nabla g$ (orange) - same direction, different length, exactly what $\nabla f = \lambda \cdot \nabla g$ says.
 
 ![Constraint circle tangent to a level curve of f, with the two aligned gradients](lagrangian_multipliers_plot.png)
 
@@ -75,8 +75,8 @@ I plotted the constraint circle together with several level lines of $f(x, y) = 
 
 ## Scripts in this folder
 
-- [`lagrangian_multipliers.py`](lagrangian_multipliers.py) — solves the worked example numerically with `scipy.optimize.minimize` and an equality constraint, checked against the analytical answer ($\sqrt{2}$).
-- [`plot_lagrangian_multipliers.py`](plot_lagrangian_multipliers.py) — the visualization above.
+- [`lagrangian_multipliers.py`](lagrangian_multipliers.py) - solves the worked example numerically with `scipy.optimize.minimize` and an equality constraint, checked against the analytical answer ($\sqrt{2}$).
+- [`plot_lagrangian_multipliers.py`](plot_lagrangian_multipliers.py) - the visualization above.
 
 ## Pseudo-code: Solve_Lagrange_Equality_Constraint
 
