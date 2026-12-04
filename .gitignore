@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Variables locales
+.env
+.env.*
+!.env.example
